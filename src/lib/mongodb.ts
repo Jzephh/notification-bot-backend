@@ -17,12 +17,15 @@ if (!cached) {
 
 async function connectDB() {
   // Check environment variables when function is called (lazy check)
-  // This ensures Railway env vars are available
-  const MONGODB_URI = process.env.MONGO_URI;
-  const MONGODB_DB = process.env.MONGO_DB;
+  // This ensures Railway env vars are available at runtime
+  const MONGODB_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
+  const MONGODB_DB = process.env.MONGO_DB || process.env.MONGODB_DB;
 
   if (!MONGODB_URI) {
-    throw new Error('Please define the MONGO_URI environment variable');
+    throw new Error(
+      'MONGO_URI environment variable is not defined. ' +
+      'Please ensure it is set in Railway environment variables.'
+    );
   }
 
   if (cached!.conn) {

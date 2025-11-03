@@ -1,6 +1,9 @@
-// Load environment variables FIRST
+// Load environment variables for local development
+// On Railway, env vars are injected directly into process.env
 import dotenv from 'dotenv';
-dotenv.config();
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config();
+}
 
 import express from 'express';
 import cors from 'cors';
